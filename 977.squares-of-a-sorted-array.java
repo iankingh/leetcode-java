@@ -1,5 +1,3 @@
-import java.util.Arrays;
-
 /*
  * @lc app=leetcode id=977 lang=java
  *
@@ -9,11 +7,13 @@ import java.util.Arrays;
 // @lc code=start
 class Solution {
     public int[] sortedSquares(int[] nums) {
-        for (int i = 0; i < nums.length; i++) {
-            nums[i] = nums[i] * nums[i];
+        int[] squares = new int[nums.length];
+        int left = 0, right = nums.length - 1;
+        for (int dest = nums.length - 1; dest >= 0; dest--) {
+            int value = Math.abs(nums[left]) > Math.abs(nums[right]) ? nums[left++] : nums[right--];
+            squares[dest] = value * value;
         }
-        Arrays.sort(nums);
-        return nums;
+        return squares;
     }
 }
 // @lc code=end
